@@ -1,0 +1,35 @@
+## Golang
+
+- **Синтаксис языка**: пакеты, объявление переменных, константы, iota, if/for/range/switch/break/defer, указатели, передача по значению/ссылке, версионирование.
+- **Типы данных**:
+  - Базовые: bool, целые (int, int64, uint), float, string, rune, byte.
+  - Zero value: нулевые значения типов, отличие от nil.
+  - Приведение типов: явное приведение, type assertion (`v.(T)`), type switch.
+  - Составные: struct, вложенные struct, теги (json, yaml).
+  - Алиасы и новые типы: `type MyInt int`, отличие type alias от new type.
+  - Сравнение: какие типы сравнимы, `==` vs `reflect.DeepEqual`.
+- **Коллекции**:
+  - Массив и slice: отличие array vs slice, len, cap, append, срезы (`s[low:high]`).
+  - Map: создание, чтение/запись, `v, ok := m[k]`, итерация range.
+  - Внутреннее устройство: slice как ссылка на массив, рост append, хэш-таблица map (базово).
+  - Копирование: `copy()`, shallow copy slice, что копируется при присваивании.
+  - nil vs empty: nil slice/map vs пустые, сериализация в JSON.
+  - Стандартные контейнеры: когда использовать `[]T`, `map[K]V`, очередь через channel/slice.
+  - Итерация: range по slice/map/string, захват переменной в range (типичная ошибка и в какой версии Go её убрали).
+- **Ошибки**:
+  - Основы: error как значение, `if err != nil`, возврат ошибок из функций.
+  - Создание: `errors.New`, `fmt.Errorf`, пользовательские типы ошибок.
+  - Оборачивание: `%w`, цепочка ошибок, `errors.Unwrap`.
+  - Проверка: `errors.Is`, `errors.As`.
+  - panic/recover: когда уместен panic, recover (ограниченно).
+  - Практика: не глотать ошибки, не терять контекст, логирование vs return.
+- **ООП в Go**:
+  - Struct: объявление, поля, литералы, вложенность.
+  - Методы: receiver `(t T)` vs `(t *T)`, когда pointer receiver.
+  - Композиция: встраивание struct (embedding), композиция вместо наследования.
+  - Интерфейсы: неявная реализация, маленькие интерфейсы, `io.Reader`/`io.Writer`.
+  - Инкапсуляция: экспорт через заглавную букву, пакеты как граница видимости.
+  - Полиморфизм: через интерфейсы, dependency injection.
+  - Отличия от классического ООП: нет наследования классов, нет перегрузки методов, нет this/super.
+- **Concurrency**: goroutine, channel, select, context (cancel, timeout, values); sync.WaitGroup, sync.Mutex/RWMutex, sync.Once; data races (`-race`, типичные гонки); worker pool, graceful shutdown, backpressure (базово).
+- **Промышленная разработка на Go**: net/http (handlers, middleware, таймауты, graceful shutdown); encoding/json, валидация, OpenAPI-контракт; structured logging (slog/zap), метрики, OpenTelemetry (базово); database/sql + context, транзакции, пулы соединений.
